@@ -1,0 +1,25 @@
+{
+    "title": "General Knowledge Survey",
+    "description": "Share your thoughts and preferences!",
+    "questions": [
+        {
+            "id": 1,
+            "question": "Sur quel support souhaitez vous investir?",
+            "type": "multiple",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Assurance Vie/Contrat de Capitalisation"
+                },
+                {
+                    "id": "b",
+                    "text": "Compte titre"
+                },
+                {
+                    "id": "c",
+                    "text": "PEA"
+                }
+            ]
+        }
+    ]
+}

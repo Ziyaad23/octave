@@ -1,18 +1,27 @@
 <template>
-  <div class="flex flex-col md:flex-row items-center justify-center min-h-screen gap-12 md:gap-20 px-6">
-    <img
-      src="@/assets/octave.png"
-      class="w-[300px] md:w-[500px] h-auto"
-      alt="Octave logo"
-    />
+  <div class="min-h-screen bg-slate-50 p-6">
+    <QuizStart v-if="!quiz.quizStarted" />
 
-    <h1 class="text-4xl md:text-6xl font-bold bg-gradient-to-r from-orange-400 via-orange-600 to-amber-900 bg-clip-text text-transparent flex items-end gap-2 text-center md:text-left animate-pulse">
-       Octave
-      <span class="flex gap-1 text-orange-500">
-        <span class="animate-pulse">.</span>
-        <span class="animate-pulse [animation-delay:0.2s]">.</span>
-        <span class="animate-pulse [animation-delay:0.4s]">.</span>
-      </span>
-    </h1>
+    <QuizQuestion v-else-if="quiz.flowStep === 'quiz'" />
+
+    <InvestmentStep v-else-if="quiz.flowStep === 'investment'" />
+
+    <QuizResults v-else-if="quiz.flowStep === 'results'" />
   </div>
 </template>
+
+<script setup>
+import { onMounted } from 'vue'
+import { useQuizStore } from './stores/quiz'
+
+import QuizStart from './components/QuizStart.vue'
+import QuizQuestion from './components/QuizQuestion.vue'
+import InvestmentStep from './components/InvestmentStep.vue'
+import QuizResults from './components/QuizResults.vue'
+
+const quiz = useQuizStore()
+
+onMounted(() => {
+  quiz.loadQuestions()
+})
+</script>
